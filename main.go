@@ -12,6 +12,10 @@ import (
 
 // @title Nance
 // @version 1.0.0
+//
+// @securityDefinitions.apiKey Bearer Auth
+// @in header
+// @name Authorization
 func main() {
 	lifespan()
 
