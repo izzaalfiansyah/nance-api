@@ -5,5 +5,15 @@
         "contact": {},
         "version": "1.0.0"
     },
-    "paths": {}
+    "paths": {
+        "/health": {
+            "get": {
+                "tags": [
+                    "Health"
+                ],
+                "summary": "Check Health",
+                "responses": {}
+            }
+        }
+    }
 }

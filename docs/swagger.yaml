@@ -2,5 +2,11 @@ info:
   contact: {}
   title: Nance
   version: 1.0.0
-paths: {}
+paths:
+  /health:
+    get:
+      responses: {}
+      summary: Check Health
+      tags:
+      - Health
 swagger: "2.0"
