@@ -4,10 +4,9 @@ import (
 	"fmt"
 
 	"nance/core"
-	"nance/util/logger"
+	"nance/util"
 
 	"github.com/gofiber/fiber/v3"
-	"github.com/joho/godotenv"
 )
 
 // @title Nance
@@ -17,24 +16,9 @@ import (
 // @in header
 // @name Authorization
 func main() {
-	lifespan()
-
-	logger.Log.Info(fmt.Sprintf("Application listening on http://localhost:%d", core.Config.App.Port))
+	util.Lifespan()
 
 	core.Router.Listen(fmt.Sprintf(":%d", core.Config.App.Port), fiber.ListenConfig{
 		DisableStartupMessage: true,
 	})
-}
-
-func lifespan() {
-	var err error
-
-	err = godotenv.Load()
-	if err != nil {
-		fmt.Println(".env file not found")
-	}
-
-	core.LoadConfig()
-	core.LoadRouter()
-	logger.LoadLogger()
 }
